@@ -27,6 +27,11 @@
 
     * { box-sizing: border-box; }
 
+    html, body {
+      max-width: 100%;
+      overflow-x: hidden;
+    }
+
     body {
       margin: 0;
       font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Apple SD Gothic Neo", "Malgun Gothic", sans-serif;
@@ -49,11 +54,11 @@
     .top-nav-inner {
       max-width: 1120px;
       margin: 0 auto;
-      padding: 10px 20px;
+      padding: 10px 14px;
       display: flex;
       align-items: center;
       justify-content: space-between;
-      gap: 10px;
+      gap: 8px;
       flex-wrap: wrap;
     }
 
@@ -62,17 +67,20 @@
       align-items: center;
       gap: 6px;
       flex-wrap: wrap;
+      flex: 1 1 auto;
     }
 
     .nav-tab {
-      border: 1px solid transparent;
-      background: transparent;
-      color: #475569;
-      padding: 8px 14px;
+      border: 1px solid var(--border);
+      background: #f8fafc;
+      color: #334155;
+      padding: 8px 11px;
       border-radius: 9px;
-      font-size: 0.92rem;
+      font-size: 0.85rem;
       font-weight: 700;
       cursor: pointer;
+      touch-action: manipulation;
+      white-space: nowrap;
     }
 
     .nav-tab:hover {
@@ -82,6 +90,7 @@
 
     .nav-tab.active {
       background: var(--accent);
+      border-color: var(--accent);
       color: #fff;
     }
 
@@ -90,11 +99,12 @@
       border: 1px solid var(--border);
       background: var(--card);
       color: var(--text);
-      padding: 7px 12px;
+      padding: 8px 12px;
       border-radius: 8px;
       font-size: 0.86rem;
       font-weight: 600;
       transition: 0.15s ease;
+      touch-action: manipulation;
     }
 
     button:hover { background: #f8fafc; }
@@ -117,15 +127,15 @@
 
     .container {
       max-width: 1120px;
-      margin: 24px auto;
-      padding: 0 20px 48px;
+      margin: 18px auto;
+      padding: 0 14px 48px;
     }
 
     .card {
       background: var(--card);
       border: 1px solid var(--border);
       border-radius: 14px;
-      padding: 20px;
+      padding: 18px;
       box-shadow: 0 2px 8px rgba(15, 23, 42, 0.04);
     }
 
@@ -198,7 +208,7 @@
       padding: 10px 12px;
       border: 1px solid #cbd5e1;
       border-radius: 8px;
-      font-size: 0.96rem;
+      font-size: 16px;
       background: #fff;
     }
 
@@ -244,12 +254,13 @@
       display: flex;
       gap: 8px;
       margin-top: 16px;
+      flex-wrap: wrap;
     }
 
     .submit-btn {
-      flex: 1;
+      flex: 1 1 180px;
       padding: 11px;
-      font-size: 0.96rem;
+      font-size: 0.94rem;
     }
 
     .chart-wrap {
@@ -264,8 +275,8 @@
     svg {
       display: block;
       width: 100%;
-      min-width: 580px;
-      height: 360px;
+      min-width: 520px;
+      height: 320px;
     }
 
     .swatch {
@@ -892,7 +903,6 @@
         document.getElementById("page-grade").style.display = activePage === "grade" ? "block" : "none";
 
         renderCurrentPage();
-        if (activePage === "input") scoreInput.focus();
       });
     });
 
@@ -914,7 +924,6 @@
       addSubjBox.classList.remove("open");
       syncScoreField();
       renderCurrentPage();
-      scoreInput.focus();
     }
 
     confirmAddSubjBtn.addEventListener("click", addSubject);
@@ -933,7 +942,6 @@
       saveState();
       advanceAfterSave();
       renderCurrentPage();
-      scoreInput.focus();
     });
 
     deleteRoundBtn.addEventListener("click", () => {
@@ -941,7 +949,6 @@
       saveState();
       syncScoreField();
       renderCurrentPage();
-      scoreInput.focus();
     });
 
     function renderSubjects() {
@@ -960,7 +967,6 @@
           currentRound = firstMissing || 1;
           syncScoreField();
           renderInputPage();
-          scoreInput.focus();
         });
         subjectChipsEl.appendChild(btn);
       });
@@ -979,7 +985,6 @@
           currentRound = r;
           syncScoreField();
           renderInputPage();
-          scoreInput.focus();
         });
         roundGroup.appendChild(btn);
       });
